@@ -1,370 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Satguru Creations — Corian® 3D Wall Panel Online Catalog (813 Designs)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --ivory: #FAF7F2; --parchment: #F3ECE0; --card: #FFFFFF; --obsidian: #1A1613;
-    --ink: #1C1815; --muted: #655C52; --gold: #AF8946; --gold-bright: #D6B370;
-    --gold-deep: #8A682E; --gold-pale: #F6EFE2; --border: #E4D7C3;
-  }
-  html, body {
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-  body {
-    background: var(--ivory); color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased; line-height: 1.5;
-  }
-  a { color: inherit; }
-
-  /* Sticky Luxury Topbar */
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(250, 247, 242, 0.95); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar-inner {
-    max-width: 1380px; margin: 0 auto; padding: 12px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-  .brand-row { display: flex; align-items: center; gap: 14px; }
-  .official-logo { height: 50px; width: auto; display: block; }
-  .badge-25 {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: linear-gradient(135deg, #1E1A16, #30271E);
-    color: #F4DBA7; border: 1px solid var(--gold-bright); border-radius: 999px;
-    padding: 5px 14px 5px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
-  }
-  .badge-25 .num {
-    width: 26px; height: 26px; border-radius: 50%; background: var(--gold-bright); color: #1A1613;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; font-size: 14px; font-weight: 800;
-  }
-
-  .nav-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .nav-pill {
-    text-decoration: none; padding: 9px 16px; font-size: 12px; font-weight: 700;
-    letter-spacing: 0.8px; text-transform: uppercase; border-radius: 4px;
-    border: 1px solid var(--border); background: var(--card); color: var(--ink);
-    cursor: pointer; transition: all 0.18s;
-  }
-  .nav-pill.active { background: var(--obsidian); color: #F4DBA7; border-color: var(--obsidian); }
-  .nav-pill.gold { background: linear-gradient(135deg, #E8CA8B, #C79D53); color: #181512; border-color: var(--gold); }
-  .nav-pill:hover { transform: translateY(-1px); border-color: var(--gold); }
-
-  /* Hero Banner */
-  .hero {
-    max-width: 1380px; margin: 0 auto; padding: 34px 24px 20px;
-  }
-  .hero-box {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F5EFE4 100%);
-    border: 1px solid var(--border); border-top: 3px solid var(--gold);
-    padding: 32px 34px; box-shadow: 0 18px 46px rgba(26, 22, 19, 0.06);
-  }
-  .hero-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px; }
-  .hero h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums;
-    font-size: clamp(32px, 4.2vw, 52px); font-weight: 700; line-height: 1.05; color: var(--ink); margin-bottom: 10px;
-  }
-  .hero p { font-size: 15px; color: var(--muted); max-width: 820px; margin-bottom: 20px; }
-
-  /* 6-Symbol Trust Grid */
-  .trust-grid {
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
-    background: var(--parchment); border: 1px solid var(--border); padding: 14px 16px;
-  }
-  .t-item { text-align: center; padding: 4px 6px; border-right: 1px solid rgba(175, 137, 70, 0.25); }
-  .t-item:last-child { border-right: none; }
-  .t-item strong { display: block; font-size: 11.5px; color: var(--ink); }
-  .t-item span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
-
-  /* PDF Download Drawer */
-  .pdf-strip {
-    max-width: 1380px; margin: 0 auto; padding: 0 24px 14px;
-  }
-  .pdf-box {
-    background: var(--obsidian); color: #FAF7F2; border: 1px solid var(--gold-bright);
-    padding: 16px 20px; display: none;
-  }
-  .pdf-box.open { display: block; }
-  .pdf-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .pdf-head strong { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #F4DBA7; }
-  .pdf-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pdf-chip {
-    text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
-    padding: 8px 13px; border: 1px solid rgba(214, 179, 112, 0.45);
-    background: rgba(255, 255, 255, 0.06); color: #FAF7F2; border-radius: 3px;
-  }
-  .pdf-chip.master { background: linear-gradient(135deg, #E8CA8B, #C79D53); color: #1A1613; border-color: #E8CA8B; }
-  .pdf-chip:hover { border-color: #F4DBA7; background: rgba(214, 179, 112, 0.22); }
-
-  /* Filter & Search Bar */
-  .controls { max-width: 1380px; margin: 0 auto; padding: 8px 24px 18px; }
-  .search-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-  .search-input {
-    flex: 1; min-width: 240px; padding: 12px 16px; font-size: 14px; font-family: inherit;
-    border: 1px solid var(--border); background: var(--card); color: var(--ink); border-radius: 4px;
-  }
-  .search-input:focus { outline: none; border-color: var(--gold); }
-  .count-badge { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-  .cat-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-  .cat-btn {
-    cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--ink);
-    padding: 8px 14px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px;
-    border-radius: 999px; transition: all 0.16s; font-family: inherit;
-  }
-  .cat-btn.active { background: var(--obsidian); color: #F4DBA7; border-color: var(--obsidian); }
-  .cat-btn:hover { border-color: var(--gold); }
-
-  /* Gallery Grid */
-  .grid {
-    max-width: 1380px; margin: 0 auto 60px; padding: 0 24px;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-top: 2.5px solid var(--gold);
-    display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: 0 12px 30px rgba(26, 22, 19, 0.05); transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(26, 22, 19, 0.10); }
-  .card-media {
-    position: relative; height: 420px; background: radial-gradient(ellipse at center, #F6F0E6, #EAE0D0);
-    display: flex; align-items: center; justify-content: center; padding: 14px; cursor: pointer;
-  }
-  .card-media img {
-    max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
-    box-shadow: 0 10px 26px rgba(26, 22, 19, 0.15);
-  }
-  .code-tag {
-    position: absolute; top: 12px; left: 12px; background: var(--obsidian); color: #F4DBA7;
-    border-left: 3px solid var(--gold-bright); padding: 5px 11px;
-    font-family: 'Cormorant Garamond', serif; font-variant-numeric: lining-nums;
-    font-size: 15px; font-weight: 700; letter-spacing: 1px;
-  }
-  .fav-btn {
-    position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1px solid var(--gold-bright); background: rgba(255, 255, 255, 0.92);
-    color: var(--ink); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .fav-btn.saved { background: var(--obsidian); color: #F4DBA7; }
-  .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .card-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-  .mini-pill {
-    font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
-    color: var(--gold-deep); background: var(--gold-pale); border: 1px solid rgba(175, 137, 70, 0.35);
-    padding: 3px 8px;
-  }
-  .card-title {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 700;
-    line-height: 1.1; color: var(--ink); cursor: pointer;
-  }
-  .card-sub { font-size: 12.5px; color: var(--muted); flex: 1; }
-  .card-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: 6px; }
-  .btn-detail {
-    cursor: pointer; background: var(--obsidian); color: #F4DBA7; border: 1px solid var(--obsidian);
-    padding: 10px 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-    border-radius: 3px; font-family: inherit;
-  }
-  .btn-web {
-    text-decoration: none; border: 1px solid var(--gold); color: var(--gold-deep); background: var(--gold-pale);
-    padding: 10px 11px; font-size: 11px; font-weight: 700; border-radius: 3px; white-space: nowrap;
-  }
-  .btn-wa {
-    text-decoration: none; background: linear-gradient(135deg, #E8CA8B, #C79D53); color: #181512;
-    padding: 10px 11px; font-size: 11px; font-weight: 800; border-radius: 3px; white-space: nowrap;
-  }
-
-  /* Shortlist Floating Bar */
-  .shortlist-float {
-    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 50;
-    background: var(--obsidian); color: #FAF7F2; border: 1.5px solid var(--gold-bright);
-    padding: 12px 20px; border-radius: 999px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
-    display: none; align-items: center; gap: 14px;
-  }
-  .shortlist-float.show { display: flex; }
-
-  /* Full-Screen Approved v4 Monograph Modal */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(26, 22, 19, 0.78); backdrop-filter: blur(6px);
-    z-index: 60; display: none; align-items: center; justify-content: center; padding: 18px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--ivory); border: 1.5px solid var(--gold-bright);
-    width: min(1120px, 98vw); max-height: 94vh; overflow-y: auto; position: relative;
-    padding: 26px 28px; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
-  }
-  .modal-close {
-    position: sticky; top: 0; float: right; z-index: 10;
-    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold-bright);
-    background: var(--obsidian); color: #F4DBA7; font-size: 20px; cursor: pointer;
-  }
-  .modal-stage {
-    display: grid; grid-template-columns: 225px 1fr 225px; gap: 16px;
-    background: radial-gradient(ellipse at center, #F6F0E6, #ECE2D2);
-    border: 1px solid var(--border); padding: 16px; margin: 12px 0 18px; align-items: stretch;
-  }
-  .modal-photo { display: flex; align-items: center; justify-content: center; min-height: 460px; max-height: 620px; }
-  .modal-photo img {
-    max-width: 100%; max-height: 600px; object-fit: contain;
-    box-shadow: 0 18px 42px rgba(26, 22, 19, 0.18); transition: filter 0.25s;
-  }
-  .m-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
-  .m-card { background: rgba(255,255,255,0.9); border: 1px solid rgba(175,137,70,0.3); border-top: 2px solid var(--gold); padding: 12px; font-size: 11.5px; }
-  .m-card h4 { font-size: 9.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 8px; border-bottom: 1px solid #EFE7DA; padding-bottom: 5px; }
-  .m-item { margin-bottom: 7px; }
-  .m-item strong { display: block; font-size: 11.5px; color: var(--ink); }
-  .m-item span { font-size: 10.5px; color: var(--muted); }
-  .led-toggle {
-    display: flex; align-items: center; gap: 7px; padding: 5px 7px; margin-bottom: 5px;
-    border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 11px; font-weight: 600; width: 100%; font-family: inherit;
-  }
-  .led-toggle.active { border-color: var(--gold); background: var(--gold-pale); }
-  .sugg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-  .sugg-box { background: #fff; border: 1px solid var(--border); border-top: 2.5px solid var(--gold); padding: 12px; }
-  .sugg-box .sk { font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold-deep); }
-  .sugg-box .st { font-size: 13px; font-weight: 700; margin: 4px 0 3px; }
-  .sugg-box .ss { font-size: 11px; color: var(--muted); }
-  .modal-cta {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    background: var(--obsidian); color: #fff; padding: 16px 20px; border: 1px solid var(--gold-bright); margin-top: 14px;
-  }
-
-  .load-more-wrap { text-align: center; margin: 0 0 60px; }
-  .load-more-btn {
-    cursor: pointer; background: var(--obsidian); color: #F4DBA7; border: 1.5px solid var(--gold-bright);
-    padding: 14px 32px; font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; font-family: inherit;
-  }
-
-  @media (max-width: 1024px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .trust-grid { grid-template-columns: repeat(3, 1fr); }
-    .modal-stage { grid-template-columns: 1fr; }
-    .sugg-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .topbar-inner { padding: 10px 14px; }
-    .hero { padding: 16px 14px 12px; }
-    .hero-box { padding: 20px 16px; }
-    .controls { padding: 6px 14px 14px; }
-    .search-row { flex-direction: column; align-items: stretch; gap: 6px; }
-    .grid { grid-template-columns: 1fr; padding: 0 14px; }
-    .trust-grid { grid-template-columns: repeat(2, 1fr); }
-    .sugg-grid { grid-template-columns: 1fr; }
-    .official-logo { height: 38px; }
-    .search-input { min-width: 0; width: 100%; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Corian Wall Panel & Pooja Room Backdrop Design Catalog | Satguru Creations</title>
+  <meta name="description" content="Official Satguru Creations 813-design 3D Corian Wall Panel & Pooja Room Backdrop Design Catalog is now hosted on satgurucreations.shop." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://satgurucreations.shop/pages/3d-corian-wall-panel-pooja-room-backdrop-design-catalog" />
+  <script>
+    (function() {
+      var dest = "https://satgurucreations.shop/pages/3d-corian-wall-panel-pooja-room-backdrop-design-catalog";
+      try {
+        var srcParams = new URLSearchParams(window.location.search);
+        var outParams = new URLSearchParams();
+        ["cat", "q", "code"].forEach(function(k) {
+          if (srcParams.has(k) && srcParams.get(k)) outParams.set(k, srcParams.get(k));
+        });
+        var qs = outParams.toString();
+        if (qs) dest += "?" + qs;
+        if (window.location.hash) dest += window.location.hash;
+      } catch (e) {}
+      window.location.replace(dest);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://satgurucreations.shop/pages/3d-corian-wall-panel-pooja-room-backdrop-design-catalog" />
+  <style>
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #FAF7F2; color: #1C1815; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 24px; text-align: center;
+    }
+    .box {
+      max-width: 580px; background: #FFFFFF; border: 1.5px solid #D6B370; border-top: 4px solid #AF8946;
+      border-radius: 12px; padding: 32px 28px; box-shadow: 0 18px 46px rgba(26, 22, 19, 0.08);
+    }
+    h1 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 10px; color: #1A1613; }
+    p { font-size: 14.5px; color: #5F564C; line-height: 1.55; margin: 0 0 18px; }
+    a.btn {
+      display: inline-block; background: #1A1613; color: #F4DBA7; text-decoration: none;
+      border: 1px solid #D6B370; border-radius: 6px; padding: 12px 22px; font-weight: 700; font-size: 13.5px;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <a href="https://satgurucreations.shop" target="_blank"><img class="official-logo" src="assets/satguru-official-logo-clean.png" alt="Satguru Creations" /></a>
-        <div class="badge-25"><span class="num">25</span> Years of Excellence</div>
-      </div>
-      <nav class="nav-tabs">
-        <a class="nav-pill" href="index.html">Corian® Mandirs (189)</a>
-        <a class="nav-pill active" href="wall-panels.html">3D Wall Panels (813)</a>
-        <a class="nav-pill" href="https://wa.me/918108559685?text=Namaste%20Satguru%20Creations!%20Please%20share%20the%20Complete%203D%20Corian%20Wall%20Panel%20Catalog%20PDF%20(813%20Designs)." target="_blank">Request PDF Copy</a>
-        <a class="nav-pill gold" href="https://wa.me/918108559685?text=Namaste%20Satguru%20Creations!%20I%20am%20exploring%20your%20Corian%203D%20Wall%20Panel%20Catalog." target="_blank">WhatsApp Studio</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-box">
-      <div class="hero-eyebrow">Separate Architectural Surface Collection · 25 Years Mumbai Atelier</div>
-      <h1>Corian® 3D Sculpted Wall Panel Catalog</h1>
-      <p>Browse all <strong>813 bespoke CNC-carved DuPont™ Corian® wall panels</strong> — engineered for pooja room backdrops, living room feature walls, foyers, and luxury villas. Zero fixed sizes, zero fixed prices, seamless zero-joint modular fabrication.</p>
-      <div class="trust-grid">
-        <div class="t-item"><strong>25+ Years Legacy</strong><span>Owned Mumbai Factory</span></div>
-        <div class="t-item"><strong>Seamless Joinery</strong><span>Zero Grout Lines</span></div>
-        <div class="t-item"><strong>Backlit Ready</strong><span>Translucent Glow Option</span></div>
-        <div class="t-item"><strong>In-House 2D/3D CAD</strong><span>Custom Wall Scaling</span></div>
-        <div class="t-item"><strong>100% DuPont™ Corian®</strong><span>Washable &amp; Non-Porous</span></div>
-        <div class="t-item"><strong>Pan-India &amp; Global</strong><span>Insured Export Crating</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="controls">
-    <div class="search-row">
-      <input id="searchInput" class="search-input" type="search" placeholder="Search all 813 Wall Panels by code (CWP-709), motif (Radha Krishna, Lotus, Om, Buddha, Fluted, Peacock, Wave)..." oninput="resetAndRender()" />
-      <div id="countBadge" class="count-badge"></div>
-    </div>
-    <div id="catBar" class="cat-bar"></div>
-  </section>
-
-  <main id="grid" class="grid"></main>
-  <div id="loadMoreWrap" class="load-more-wrap">
-    <button id="loadMoreBtn" class="load-more-btn" onclick="loadMore()">Load More Wall Panels</button>
+  <div class="box">
+    <h1>Official Satguru Creations Design Catalog Has Moved</h1>
+    <p>Redirecting you to our official interactive catalog on <strong>satgurucreations.shop</strong>&hellip;</p>
+    <a id="fallbackLink" class="btn" href="https://satgurucreations.shop/pages/3d-corian-wall-panel-pooja-room-backdrop-design-catalog">Open Official 3D Corian Wall Panel & Pooja Room Backdrop Design Catalog &rarr;</a>
   </div>
-
-  <script src="data-wall-panels.js"></script>
   <script>
-    const WA_PHONE = "918108559685";
-    const PANELS = window.SATGURU_WALL_PANELS || [];
-    const WCATS = ["Sacred & Deity Panels", "Peacock & Heritage Motifs", "Floral, Lotus & Botanical Relief", "Geometric & 3D Architectural", "Flowing Waves & Sculpted Corian Art"];
-    let activeCat = "all";
-    let visibleCount = 36;
-
-    function buildCatBar() {
-      const bar = document.getElementById("catBar");
-      const allBtn = `<button class="cat-btn ${activeCat==='all'?'active':''}" onclick="setCat('all')">All Wall Panels (${PANELS.length})</button>`;
-      const btns = WCATS.map(c => {
-        const cnt = PANELS.filter(p => p.category === c).length;
-        return `<button class="cat-btn ${activeCat===c?'active':''}" onclick="setCat('${c}')">${c} (${cnt})</button>`;
-      }).join("");
-      bar.innerHTML = allBtn + btns;
-    }
-
-    function setCat(c) { activeCat = c; visibleCount = 36; buildCatBar(); render(); }
-    function resetAndRender() { visibleCount = 36; render(); }
-    function loadMore() { visibleCount += 36; render(); }
-
-    function render() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const filtered = PANELS.filter(p => {
-        if (activeCat !== "all" && p.category !== activeCat) return false;
-        if (!q) return true;
-        return (p.code + " " + p.title + " " + p.category).toLowerCase().includes(q);
-      });
-      const slice = filtered.slice(0, visibleCount);
-      document.getElementById("countBadge").textContent = `Showing ${slice.length} of ${filtered.length} wall panels`;
-      document.getElementById("grid").innerHTML = slice.map(p => {
-        const wa = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent('Namaste Satguru Creations! I loved Corian Wall Panel ' + p.code + ' (' + p.title + ') — ' + p.url + '. Please share custom wall scaling options.')}`;
-        return `
-          <article class="card">
-            <a class="card-media" href="${p.url}" target="_blank" style="text-decoration:none;">
-              <span class="code-tag">${p.code}</span>
-              <img loading="lazy" src="${p.img}" alt="${p.title}" />
-            </a>
-            <div class="card-body">
-              <div class="card-pills"><span class="mini-pill">${p.category}</span><span class="mini-pill">Bespoke Sizing</span></div>
-              <h2 class="card-title"><a href="${p.url}" target="_blank" style="text-decoration:none;">${p.title}</a></h2>
-              <div class="card-sub">Seamless 3D CNC Corian® · Backlit or Grazing LED Ready · 4 ft – 20 ft+ Custom Span</div>
-              <div class="card-actions" style="grid-template-columns:1fr 1fr;">
-                <a class="btn-web" style="text-align:center;" href="${p.url}" target="_blank">View on Website ↗</a>
-                <a class="btn-wa" style="text-align:center;" href="${wa}" target="_blank">Customize on WhatsApp →</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-      document.getElementById("loadMoreWrap").style.display = slice.length < filtered.length ? "block" : "none";
-    }
-
-    buildCatBar();
-    render();
+    (function() {
+      var a = document.getElementById("fallbackLink");
+      if (a && window.location.search) {
+        var sp = new URLSearchParams(window.location.search);
+        var op = new URLSearchParams();
+        ["cat", "q", "code"].forEach(function(k) { if (sp.get(k)) op.set(k, sp.get(k)); });
+        if (op.toString()) a.href = "https://satgurucreations.shop/pages/3d-corian-wall-panel-pooja-room-backdrop-design-catalog?" + op.toString();
+      }
+    })();
   </script>
 </body>
 </html>
